@@ -660,6 +660,18 @@ button {
   color: var(--accent-primary);
 }
 
+.clue-pattern {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: var(--text-primary);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: 5px;
+  padding: 1px 6px;
+}
+
 .clue-text {
   font-size: clamp(0.9rem, 2.2vw, 1.06rem);
   font-weight: 700;

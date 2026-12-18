@@ -28,151 +28,39 @@ const PUZZLES_DIR = path.join(DATA_DIR, 'puzzles');
 
 fs.mkdirSync(PUZZLES_DIR, { recursive: true });
 
-// Coquetel-style templates: '#' = clue cell, '.' = letter cell.
-// Row 0 and Col 0 serve as clue borders with staggered interior clue cells
-// keeping horizontal and vertical runs in the crisp 2–6 letter sweet spot
-// (high density, split clue cells, bent arrows, just like the reference image).
+// Generate clean diagonal-staggered arrowword templates where EVERY row and column
+// breaks cleanly into varied 3–6 letter words (high average word length, minimal 2L stubs,
+// authentic split cells and bent arrows when row 0/col 0 carry white cells or interior splits).
+function makeDiagTemplate(W, H, period, shift, offset = 1, openTop = false) {
+  const rows = [];
+  for (let r = 0; r < H; r++) {
+    let s = '';
+    for (let c = 0; c < W; c++) {
+      if (c === 0) s += '#';
+      else if (r === 0) s += openTop && c % 2 === 0 ? '.' : '#';
+      else if (((c - 1) + r * shift + offset) % period === 0) s += '#';
+      else s += '.';
+    }
+    rows.push(s);
+  }
+  return rows;
+}
+
 const TEMPLATES = {
   facil: [
-    // 8 cols × 10 rows (variant A)
-    [
-      '##.#.#.#',
-      '#...#...',
-      '#..#...#',
-      '#...#...',
-      '##...#..',
-      '#...#...',
-      '#..#...#',
-      '#...#...',
-      '#.#...#.',
-      '#...#...',
-    ],
-    // 8 cols × 10 rows (variant B)
-    [
-      '#.#.#.##',
-      '#...#...',
-      '#.#...#.',
-      '#...#...',
-      '#..#...#',
-      '#...#...',
-      '##...#..',
-      '#...#...',
-      '#..#...#',
-      '#...#...',
-    ],
-    // 8 cols × 10 rows (variant C)
-    [
-      '##.#.##.',
-      '#...#...',
-      '#..#...#',
-      '#...#...',
-      '#.#...#.',
-      '#...#...',
-      '#..#...#',
-      '#...#...',
-      '##...#..',
-      '#...#...',
-    ],
+    makeDiagTemplate(8, 10, 6, 1, 1, true),
+    makeDiagTemplate(8, 10, 7, 3, 1, true),
+    makeDiagTemplate(8, 10, 6, 1, 3, true),
   ],
   medio: [
-    // 10 cols × 12 rows (variant A — closely mirrors uploaded 10×12 image)
-    [
-      '#.#.#.#.##',
-      '#....#...#',
-      '#.#...#...',
-      '#...#...#.',
-      '#..#...#..',
-      '#...#...#.',
-      '##.#..#...',
-      '#...#...#.',
-      '#.#...#...',
-      '#...#...#.',
-      '#..#...#..',
-      '#...#...#.',
-    ],
-    // 10 cols × 12 rows (variant B)
-    [
-      '##.#.#.#.#',
-      '#...#...#.',
-      '#.#...#...',
-      '#...#...#.',
-      '#..#...#..',
-      '#...#...#.',
-      '#.#...#...',
-      '#...#...#.',
-      '##...#...#',
-      '#...#...#.',
-      '#..#...#..',
-      '#...#...#.',
-    ],
-    // 10 cols × 12 rows (variant C)
-    [
-      '#.#.##.#.#',
-      '#...#...#.',
-      '#.#...#...',
-      '#...#...#.',
-      '#..#...#..',
-      '#...#...#.',
-      '##...#...#',
-      '#...#...#.',
-      '#.#...#...',
-      '#...#...#.',
-      '#..#...#..',
-      '#...#...#.',
-    ],
+    makeDiagTemplate(10, 12, 6, 1, 1, true),
+    makeDiagTemplate(10, 12, 7, 3, 1, true),
+    makeDiagTemplate(10, 12, 6, 1, 2, true),
   ],
   dificil: [
-    // 12 cols × 14 rows (variant A)
-    [
-      '#.#.#.#.#.##',
-      '#...#...#...',
-      '#..#...#...#',
-      '#...#...#...',
-      '##...#...#..',
-      '#...#...#...',
-      '#.#...#...#.',
-      '#...#...#...',
-      '#..#...#...#',
-      '#...#...#...',
-      '##...#...#..',
-      '#...#...#...',
-      '#.#...#...#.',
-      '#...#...#...',
-    ],
-    // 12 cols × 14 rows (variant B)
-    [
-      '##.#.#.#.#.#',
-      '#...#...#...',
-      '#.#...#...#.',
-      '#...#...#...',
-      '#..#...#...#',
-      '#...#...#...',
-      '##...#...#..',
-      '#...#...#...',
-      '#.#...#...#.',
-      '#...#...#...',
-      '#..#...#...#',
-      '#...#...#...',
-      '##...#...#..',
-      '#...#...#...',
-    ],
-    // 12 cols × 14 rows (variant C)
-    [
-      '#.#.##.#.#.#',
-      '#...#...#...',
-      '#..#...#...#',
-      '#...#...#...',
-      '#.#...#...#.',
-      '#...#...#...',
-      '##...#...#..',
-      '#...#...#...',
-      '#..#...#...#',
-      '#...#...#...',
-      '#.#...#...#.',
-      '#...#...#...',
-      '##...#...#..',
-      '#...#...#...',
-    ],
+    makeDiagTemplate(12, 14, 6, 1, 1, true),
+    makeDiagTemplate(12, 14, 7, 3, 1, true),
+    makeDiagTemplate(12, 14, 6, 1, 2, true),
   ],
 };
 
@@ -366,6 +254,25 @@ function buildTemplateSlots(rawRows) {
   return { rows, cols, grid, slots, clueCellCount: byCell.size };
 }
 
+const FORBIDDEN_CLUE_RE = /\((não|abr\.|arc\.|poét\.|var\.|ant\.|esp\.|fr\.|alem\.|ingl\.)\)/i;
+
+function isCleanClue(answer, clue) {
+  if (!clue || clue.trim().length < 4) return false;
+  const clean = clue.trim();
+  if (clean.length > 52) return false;
+  if (FORBIDDEN_CLUE_RE.test(clean)) return false;
+  if (answer.length >= 3) {
+    const normClue = clean
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .toUpperCase()
+      .replace(/[^A-Z0-9]+/g, ' ');
+    const tokens = normClue.split(' ');
+    if (tokens.includes(answer)) return false;
+  }
+  return true;
+}
+
 /**
  * Build deduplicated lexicon buckets indexed by word length for a theme.
  */
@@ -377,9 +284,8 @@ function buildThemeLexicon(themeId) {
     const answer = normalizeWord(rawWord);
     if (answer.length < 2 || answer.length > 8) return;
     if (seen.has(answer)) return;
-    if (!clue || clue.trim().length < 2) return;
+    if (!isCleanClue(answer, clue)) return;
     const cleanClue = clue.trim();
-    if (cleanClue.length > 42) return;
     seen.add(answer);
     if (!byLen.has(answer.length)) byLen.set(answer.length, []);
     byLen.get(answer.length).push({

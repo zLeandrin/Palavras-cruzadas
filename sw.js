@@ -3,7 +3,7 @@
  * Pre-caches app shell, modules, icons, catalog.json, and all 18 built-in puzzles.
  */
 
-const CACHE_NAME = 'cruzadas-diretas-v1';
+const CACHE_NAME = 'cruzadas-diretas-v2';
 
 const APP_SHELL = [
   './',

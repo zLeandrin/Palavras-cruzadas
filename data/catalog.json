@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-18T19:40:23.730Z",
+  "generatedAt": "2026-12-18T21:34:46.202Z",
   "themes": [
     {
       "id": "conhecimentos-gerais",
@@ -65,10 +65,10 @@
       "difficulty": "facil",
       "cols": 8,
       "rows": 10,
-      "wordCount": 27,
-      "themeWords": 18,
-      "splitClueCells": 4,
-      "bentArrows": 2,
+      "wordCount": 29,
+      "themeWords": 16,
+      "splitClueCells": 8,
+      "bentArrows": 3,
       "path": "data/puzzles/conhecimentos-gerais-facil.json"
     },
     {
@@ -80,8 +80,8 @@
       "rows": 12,
       "wordCount": 40,
       "themeWords": 26,
-      "splitClueCells": 8,
-      "bentArrows": 4,
+      "splitClueCells": 11,
+      "bentArrows": 3,
       "path": "data/puzzles/conhecimentos-gerais-medio.json"
     },
     {
@@ -91,10 +91,10 @@
       "difficulty": "dificil",
       "cols": 12,
       "rows": 14,
-      "wordCount": 59,
-      "themeWords": 33,
-      "splitClueCells": 11,
-      "bentArrows": 4,
+      "wordCount": 55,
+      "themeWords": 35,
+      "splitClueCells": 18,
+      "bentArrows": 3,
       "path": "data/puzzles/conhecimentos-gerais-dificil.json"
     },
     {
@@ -105,8 +105,8 @@
       "cols": 8,
       "rows": 10,
       "wordCount": 27,
-      "themeWords": 13,
-      "splitClueCells": 4,
+      "themeWords": 10,
+      "splitClueCells": 8,
       "bentArrows": 3,
       "path": "data/puzzles/ciencia-tecnologia-facil.json"
     },
@@ -117,10 +117,10 @@
       "difficulty": "medio",
       "cols": 10,
       "rows": 12,
-      "wordCount": 39,
-      "themeWords": 20,
-      "splitClueCells": 7,
-      "bentArrows": 5,
+      "wordCount": 40,
+      "themeWords": 14,
+      "splitClueCells": 11,
+      "bentArrows": 3,
       "path": "data/puzzles/ciencia-tecnologia-medio.json"
     },
     {
@@ -130,9 +130,9 @@
       "difficulty": "dificil",
       "cols": 12,
       "rows": 14,
-      "wordCount": 60,
-      "themeWords": 29,
-      "splitClueCells": 14,
+      "wordCount": 58,
+      "themeWords": 18,
+      "splitClueCells": 20,
       "bentArrows": 5,
       "path": "data/puzzles/ciencia-tecnologia-dificil.json"
     },
@@ -143,10 +143,10 @@
       "difficulty": "facil",
       "cols": 8,
       "rows": 10,
-      "wordCount": 28,
-      "themeWords": 14,
-      "splitClueCells": 4,
-      "bentArrows": 2,
+      "wordCount": 27,
+      "themeWords": 13,
+      "splitClueCells": 8,
+      "bentArrows": 3,
       "path": "data/puzzles/geografia-natureza-facil.json"
     },
     {
@@ -156,9 +156,9 @@
       "difficulty": "medio",
       "cols": 10,
       "rows": 12,
-      "wordCount": 40,
-      "themeWords": 17,
-      "splitClueCells": 8,
+      "wordCount": 41,
+      "themeWords": 18,
+      "splitClueCells": 13,
       "bentArrows": 4,
       "path": "data/puzzles/geografia-natureza-medio.json"
     },
@@ -169,9 +169,9 @@
       "difficulty": "dificil",
       "cols": 12,
       "rows": 14,
-      "wordCount": 61,
-      "themeWords": 26,
-      "splitClueCells": 14,
+      "wordCount": 55,
+      "themeWords": 22,
+      "splitClueCells": 18,
       "bentArrows": 3,
       "path": "data/puzzles/geografia-natureza-dificil.json"
     },
@@ -182,10 +182,10 @@
       "difficulty": "facil",
       "cols": 8,
       "rows": 10,
-      "wordCount": 27,
+      "wordCount": 29,
       "themeWords": 11,
-      "splitClueCells": 4,
-      "bentArrows": 2,
+      "splitClueCells": 8,
+      "bentArrows": 3,
       "path": "data/puzzles/cultura-pop-facil.json"
     },
     {
@@ -196,9 +196,9 @@
       "cols": 10,
       "rows": 12,
       "wordCount": 40,
-      "themeWords": 17,
-      "splitClueCells": 8,
-      "bentArrows": 4,
+      "themeWords": 13,
+      "splitClueCells": 11,
+      "bentArrows": 3,
       "path": "data/puzzles/cultura-pop-medio.json"
     },
     {
@@ -208,10 +208,10 @@
       "difficulty": "dificil",
       "cols": 12,
       "rows": 14,
-      "wordCount": 59,
-      "themeWords": 24,
-      "splitClueCells": 11,
-      "bentArrows": 4,
+      "wordCount": 55,
+      "themeWords": 17,
+      "splitClueCells": 18,
+      "bentArrows": 3,
       "path": "data/puzzles/cultura-pop-dificil.json"
     },
     {
@@ -222,8 +222,8 @@
       "cols": 8,
       "rows": 10,
       "wordCount": 27,
-      "themeWords": 10,
-      "splitClueCells": 4,
+      "themeWords": 9,
+      "splitClueCells": 8,
       "bentArrows": 3,
       "path": "data/puzzles/historia-mitologia-facil.json"
     },
@@ -234,10 +234,10 @@
       "difficulty": "medio",
       "cols": 10,
       "rows": 12,
-      "wordCount": 39,
-      "themeWords": 18,
-      "splitClueCells": 7,
-      "bentArrows": 5,
+      "wordCount": 40,
+      "themeWords": 13,
+      "splitClueCells": 11,
+      "bentArrows": 3,
       "path": "data/puzzles/historia-mitologia-medio.json"
     },
     {
@@ -247,9 +247,9 @@
       "difficulty": "dificil",
       "cols": 12,
       "rows": 14,
-      "wordCount": 60,
+      "wordCount": 58,
       "themeWords": 20,
-      "splitClueCells": 14,
+      "splitClueCells": 20,
       "bentArrows": 5,
       "path": "data/puzzles/historia-mitologia-dificil.json"
     },
@@ -260,10 +260,10 @@
       "difficulty": "facil",
       "cols": 8,
       "rows": 10,
-      "wordCount": 28,
-      "themeWords": 12,
-      "splitClueCells": 4,
-      "bentArrows": 2,
+      "wordCount": 27,
+      "themeWords": 10,
+      "splitClueCells": 8,
+      "bentArrows": 3,
       "path": "data/puzzles/esportes-cotidiano-facil.json"
     },
     {
@@ -273,9 +273,9 @@
       "difficulty": "medio",
       "cols": 10,
       "rows": 12,
-      "wordCount": 40,
-      "themeWords": 16,
-      "splitClueCells": 8,
+      "wordCount": 41,
+      "themeWords": 17,
+      "splitClueCells": 13,
       "bentArrows": 4,
       "path": "data/puzzles/esportes-cotidiano-medio.json"
     },
@@ -286,9 +286,9 @@
       "difficulty": "dificil",
       "cols": 12,
       "rows": 14,
-      "wordCount": 61,
-      "themeWords": 25,
-      "splitClueCells": 14,
+      "wordCount": 55,
+      "themeWords": 24,
+      "splitClueCells": 18,
       "bentArrows": 3,
       "path": "data/puzzles/esportes-cotidiano-dificil.json"
     }
