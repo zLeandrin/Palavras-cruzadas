@@ -1,0 +1,137 @@
+/**
+ * Design tokens — Editorial Paper (Light) & Editorial Night (Dark).
+ * Inspired by classic Brazilian Coquetel arrowword magazines with modern contrast.
+ */
+
+:root {
+  /* Typography */
+  --font-sans: 'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Light theme — Papel Editorial */
+  --bg-page: #f4f1ea;
+  --bg-surface: #ffffff;
+  --bg-elevated: #faf8f4;
+  --bg-header: rgba(250, 248, 244, 0.92);
+  --text-primary: #1a1d24;
+  --text-secondary: #4e535f;
+  --text-muted: #6c727f;
+  --border-subtle: #dbd6ca;
+  --border-strong: #1e232c;
+
+  /* Brand & Accents */
+  --accent-primary: #183a4a;
+  --accent-primary-hover: #102a36;
+  --accent-primary-text: #ffffff;
+  --accent-amber: #d97706;
+  --accent-amber-soft: #fef3c7;
+  --accent-amber-border: #d97706;
+
+  /* Crossword Grid */
+  --grid-border: #1e232c;
+  --grid-frame-bg: #1e232c;
+  --cell-letter-bg: #ffffff;
+  --cell-letter-text: #13161c;
+  --cell-clue-bg: #e5e2d9;
+  --cell-clue-hover: #dcd7cb;
+  --cell-clue-text: #1f232b;
+  --cell-clue-divider: #9b9587;
+  --cell-clue-active-bg: #fde68a;
+  --cell-clue-active-text: #1a1d24;
+  --cell-block-bg: #2a2f3a;
+
+  /* Active & Validation Highlights */
+  --cell-word-bg: #fff5cc;
+  --cell-cursor-bg: #facc15;
+  --cell-cursor-ring: #b45309;
+  --arrow-color: #4b5563;
+  --arrow-active-color: #b45309;
+
+  --state-correct-bg: #dcfce7;
+  --state-correct-text: #14532d;
+  --state-wrong-bg: #fee2e2;
+  --state-wrong-text: #991b1b;
+  --state-revealed-bg: #e0f2fe;
+  --state-revealed-text: #075985;
+
+  /* Keyboard */
+  --kb-bg: #e6e2d8;
+  --kb-key-bg: #ffffff;
+  --kb-key-active: #dbeafe;
+  --kb-key-text: #1a1d24;
+  --kb-key-shadow: 0 2px 0 rgba(26, 29, 36, 0.22);
+  --kb-fn-bg: #d1ccc0;
+
+  /* Shadows & Radii */
+  --shadow-sm: 0 1px 2px rgba(26, 29, 36, 0.06);
+  --shadow-md: 0 8px 24px rgba(26, 29, 36, 0.09);
+  --shadow-lg: 0 20px 50px rgba(26, 29, 36, 0.18);
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-full: 9999px;
+
+  /* Status colors */
+  --success: #15803d;
+  --warning: #b45309;
+  --danger: #b91c1c;
+}
+
+[data-theme='dark'] {
+  --bg-page: #111419;
+  --bg-surface: #1a1f27;
+  --bg-elevated: #212731;
+  --bg-header: rgba(20, 24, 31, 0.92);
+  --text-primary: #eef0f4;
+  --text-secondary: #b6bcc8;
+  --text-muted: #8a92a2;
+  --border-subtle: #2f3644;
+  --border-strong: #647084;
+
+  --accent-primary: #3b82a6;
+  --accent-primary-hover: #4f98bd;
+  --accent-primary-text: #ffffff;
+  --accent-amber: #f59e0b;
+  --accent-amber-soft: #422e0c;
+  --accent-amber-border: #f59e0b;
+
+  --grid-border: #485266;
+  --grid-frame-bg: #0a0c10;
+  --cell-letter-bg: #232a35;
+  --cell-letter-text: #f3f5f8;
+  --cell-clue-bg: #323a48;
+  --cell-clue-hover: #3d4657;
+  --cell-clue-text: #e9ecf2;
+  --cell-clue-divider: #687387;
+  --cell-clue-active-bg: #6b4c14;
+  --cell-clue-active-text: #fef3c7;
+  --cell-block-bg: #13171e;
+
+  --cell-word-bg: #383320;
+  --cell-cursor-bg: #b47a13;
+  --cell-cursor-ring: #fcd34d;
+  --arrow-color: #aeb7c7;
+  --arrow-active-color: #fcd34d;
+
+  --state-correct-bg: #143d26;
+  --state-correct-text: #86efac;
+  --state-wrong-bg: #4d1919;
+  --state-wrong-text: #fca5a5;
+  --state-revealed-bg: #13364f;
+  --state-revealed-text: #7dd3fc;
+
+  --kb-bg: #14181f;
+  --kb-key-bg: #2a313e;
+  --kb-key-active: #3c485e;
+  --kb-key-text: #f3f4f6;
+  --kb-key-shadow: 0 2px 0 rgba(0, 0, 0, 0.45);
+  --kb-fn-bg: #1f2530;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.42);
+  --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.62);
+
+  --success: #4ade80;
+  --warning: #fbbf24;
+  --danger: #f87171;
+}

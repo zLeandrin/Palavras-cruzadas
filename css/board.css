@@ -1,0 +1,298 @@
+/**
+ * Coquetel-style Arrowword board styling.
+ * Cells are slightly taller than wide (~1 : 1.12) matching the uploaded reference image.
+ */
+
+.board-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.board-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 10px;
+  background: var(--bg-elevated);
+  border-bottom: 1px solid var(--border-subtle);
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.zoom-controls {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.zoom-btn {
+  height: 26px;
+  min-width: 26px;
+  padding: 0 7px;
+  border-radius: 6px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+
+.zoom-btn:hover {
+  border-color: var(--border-strong);
+}
+
+.zoom-readout {
+  font-family: var(--font-mono);
+  min-width: 40px;
+  text-align: center;
+  font-size: 0.72rem;
+}
+
+.board-viewport {
+  position: relative;
+  overflow: auto;
+  padding: 12px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  background: var(--bg-page);
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x pan-y;
+}
+
+.board-zoom-stage {
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+/* The grid itself */
+.cw-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--cols), var(--cell-w));
+  grid-template-rows: repeat(var(--rows), var(--cell-h));
+  gap: 1px;
+  background: var(--grid-border);
+  border: 2px solid var(--grid-border);
+  border-radius: 3px;
+  user-select: none;
+  -webkit-user-select: none;
+  box-shadow: var(--shadow-md);
+}
+
+.cw-cell {
+  position: relative;
+  width: var(--cell-w);
+  height: var(--cell-h);
+  overflow: visible;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Unused filler / block cell */
+.cw-cell--block {
+  background: var(--cell-block-bg);
+}
+
+/* Clue cell (gray background like reference magazine) */
+.cw-cell--clue {
+  background: var(--cell-clue-bg);
+  color: var(--cell-clue-text);
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: stretch;
+  padding: 0;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.cw-clue-slot {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 1px 2px;
+  border: none;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  overflow: hidden;
+  transition: background 0.12s;
+}
+
+.cw-clue-slot:hover {
+  background: var(--cell-clue-hover);
+}
+
+.cw-clue-slot.is-active {
+  background: var(--cell-clue-active-bg);
+  color: var(--cell-clue-active-text);
+}
+
+.cw-clue-slot--top {
+  border-bottom: 1.5px solid var(--cell-clue-divider);
+}
+
+.cw-clue-text {
+  font-size: var(--clue-font, 8.2px);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  hyphens: auto;
+  display: -webkit-box;
+  -webkit-line-clamp: 5;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.cw-clue-slot--top .cw-clue-text,
+.cw-clue-slot--bottom .cw-clue-text {
+  font-size: var(--clue-font-split, 7.2px);
+  line-height: 1.0;
+  -webkit-line-clamp: 3;
+}
+
+/* Letter cell */
+.cw-cell--letter {
+  background: var(--cell-letter-bg);
+  color: var(--cell-letter-text);
+  cursor: pointer;
+  transition: background 0.1s;
+}
+
+.cw-cell--letter.is-active-word {
+  background: var(--cell-word-bg);
+}
+
+.cw-cell--letter.is-correct {
+  background: var(--state-correct-bg);
+  color: var(--state-correct-text);
+}
+
+.cw-cell--letter.is-revealed {
+  background: var(--state-revealed-bg);
+  color: var(--state-revealed-text);
+}
+
+.cw-cell--letter.is-wrong {
+  background: var(--state-wrong-bg);
+  color: var(--state-wrong-text);
+}
+
+.cw-cell--letter.is-cursor {
+  background: var(--cell-cursor-bg);
+  box-shadow: inset 0 0 0 2.5px var(--cell-cursor-ring);
+  z-index: 3;
+}
+
+.cw-letter {
+  font-size: var(--letter-font, 22px);
+  font-weight: 800;
+  line-height: 1;
+  text-transform: uppercase;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Small dot indicator for revealed cells */
+.cw-cell--letter.is-revealed::after {
+  content: '';
+  position: absolute;
+  bottom: 2px;
+  right: 2px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.6;
+}
+
+/* Crisp inline SVG arrows positioned along exact entry edges */
+.cw-arrow {
+  position: absolute;
+  pointer-events: none;
+  z-index: 2;
+  color: var(--arrow-color);
+  transition: color 0.12s;
+}
+
+.cw-arrow.is-active {
+  color: var(--arrow-active-color);
+}
+
+/* Straight right arrow entering from left edge */
+.cw-arrow--right {
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 10px;
+  height: 14px;
+}
+
+/* Straight down arrow entering from top edge */
+.cw-arrow--down {
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 14px;
+  height: 10px;
+}
+
+/* Bent arrow: clue on left, curves down into vertical word */
+.cw-arrow--right-down {
+  left: 0;
+  top: 0;
+  width: 14px;
+  height: 14px;
+}
+
+/* Bent arrow: clue on top, curves right into horizontal word */
+.cw-arrow--down-right {
+  top: 0;
+  left: 0;
+  width: 14px;
+  height: 14px;
+}
+
+/* Bent arrow: clue on right, curves down into vertical word */
+.cw-arrow--left-down {
+  right: 0;
+  top: 0;
+  width: 14px;
+  height: 14px;
+}
+
+/* Bent arrow: clue below, curves right into horizontal word */
+.cw-arrow--up-right {
+  bottom: 0;
+  left: 0;
+  width: 14px;
+  height: 14px;
+}
+
+/* Slight margin nudge so letters don't collide with arrows on tiny cells */
+.cw-cell--letter.has-arrow-top .cw-letter {
+  transform: translateY(2px);
+}
+
+.cw-cell--letter.has-arrow-left .cw-letter {
+  transform: translateX(2px);
+}
+
+@media (max-width: 640px) {
+  .board-viewport {
+    padding: 8px 6px;
+  }
+}

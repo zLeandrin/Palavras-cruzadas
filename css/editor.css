@@ -1,0 +1,213 @@
+/**
+ * Styles for the Create / Import JSON modal (Visual Creator & JSON Validator).
+ */
+
+.editor-tabs {
+  display: flex;
+  gap: 6px;
+  border-bottom: 1px solid var(--border-subtle);
+  padding-bottom: 10px;
+}
+
+.editor-tab {
+  padding: 7px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-elevated);
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+.editor-tab.is-active {
+  background: var(--accent-primary);
+  border-color: var(--accent-primary);
+  color: var(--accent-primary-text);
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 10px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.field label {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.field input,
+.field select,
+.field textarea {
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  font-size: 0.86rem;
+}
+
+.field textarea {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  min-height: 210px;
+  resize: vertical;
+  line-height: 1.4;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 1px;
+}
+
+.validation-box {
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 0.8rem;
+  line-height: 1.4;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-elevated);
+}
+
+.validation-box.is-valid {
+  background: var(--state-correct-bg);
+  border-color: var(--success);
+  color: var(--state-correct-text);
+}
+
+.validation-box.is-invalid {
+  background: var(--state-wrong-bg);
+  border-color: var(--danger);
+  color: var(--state-wrong-text);
+}
+
+.validation-box ul {
+  margin: 4px 0 0;
+  padding-left: 18px;
+}
+
+/* Visual Creator layout */
+.creator-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+@media (min-width: 780px) {
+  .creator-layout {
+    grid-template-columns: 1.25fr 1fr;
+    align-items: start;
+  }
+}
+
+.creator-grid-wrap {
+  overflow: auto;
+  padding: 10px;
+  background: var(--bg-page);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  display: flex;
+  justify-content: center;
+}
+
+.creator-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--ecols), 30px);
+  grid-template-rows: repeat(var(--erows), 32px);
+  gap: 1px;
+  background: var(--grid-border);
+  border: 2px solid var(--grid-border);
+}
+
+.creator-cell {
+  border: none;
+  padding: 0;
+  background: var(--cell-letter-bg);
+  color: var(--cell-letter-text);
+  font-size: 11px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  position: relative;
+}
+
+.creator-cell.is-clue {
+  background: var(--cell-clue-bg);
+  color: var(--cell-clue-text);
+  font-size: 9px;
+}
+
+.creator-cell.is-split {
+  background: linear-gradient(
+    to bottom,
+    var(--cell-clue-bg) 48%,
+    var(--cell-clue-divider) 48%,
+    var(--cell-clue-divider) 52%,
+    var(--cell-clue-bg) 52%
+  );
+}
+
+.creator-cell.is-selected {
+  box-shadow: inset 0 0 0 2.5px var(--accent-amber);
+  z-index: 2;
+}
+
+.creator-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+}
+
+.creator-panel h4 {
+  margin: 0;
+  font-size: 0.88rem;
+  font-weight: 800;
+}
+
+.clue-slot-card {
+  padding: 9px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.clue-slot-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: var(--text-secondary);
+}
+
+.inline-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.file-input-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}

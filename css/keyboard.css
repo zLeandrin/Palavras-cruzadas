@@ -1,0 +1,99 @@
+/**
+ * Sticky PT-BR virtual keyboard optimized for fast mobile touch typing.
+ */
+
+.kb-dock {
+  position: sticky;
+  bottom: 0;
+  z-index: 30;
+  background: var(--kb-bg);
+  border-top: 1px solid var(--border-subtle);
+  padding: 6px 6px calc(8px + env(safe-area-inset-bottom));
+  margin: 4px -10px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.kb-row {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.kb-key {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  padding: 0 2px;
+  border: none;
+  border-radius: 7px;
+  background: var(--kb-key-bg);
+  color: var(--kb-key-text);
+  box-shadow: var(--kb-key-shadow);
+  font-size: 0.96rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.05s, background 0.08s;
+}
+
+.kb-key:active,
+.kb-key.is-pressed {
+  background: var(--kb-key-active);
+  transform: translateY(1px) scale(0.96);
+}
+
+.kb-key--fn {
+  flex: 1.4;
+  background: var(--kb-fn-bg);
+  font-size: 0.82rem;
+}
+
+.kb-key--wide {
+  flex: 1.6;
+  background: var(--kb-fn-bg);
+  font-size: 0.82rem;
+}
+
+.kb-key--accent {
+  background: var(--accent-primary);
+  color: var(--accent-primary-text);
+}
+
+@media (max-width: 380px) {
+  .kb-dock {
+    padding: 5px 4px calc(6px + env(safe-area-inset-bottom));
+    gap: 4px;
+  }
+  .kb-row {
+    gap: 3px;
+  }
+  .kb-key {
+    height: 42px;
+    font-size: 0.88rem;
+  }
+}
+
+@media (min-width: 769px) {
+  .kb-dock {
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-subtle);
+    margin: 4px auto 12px;
+    max-width: 680px;
+    width: 100%;
+    padding: 8px;
+  }
+  .kb-key {
+    height: 40px;
+  }
+}

@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Palavras Cruzadas Diretas</title>
+    <meta
+      name="description"
+      content="Jogo de palavras cruzadas diretas no navegador e PWA offline, com 6 temas, 3 dificuldades, células divididas, setas curvas, modo claro/escuro e criador/importador JSON."
+    />
+    <meta name="theme-color" content="#183A4A" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Cruzadas" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+    <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+
+    <link rel="stylesheet" href="./css/tokens.css" />
+    <link rel="stylesheet" href="./css/layout.css" />
+    <link rel="stylesheet" href="./css/board.css" />
+    <link rel="stylesheet" href="./css/keyboard.css" />
+    <link rel="stylesheet" href="./css/editor.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="brand">
+        <button id="btn-back-home" type="button" class="icon-btn" hidden aria-label="Voltar aos temas" title="Voltar aos temas">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M15 18l-6-6 6-6" />
+          </svg>
+        </button>
+        <img src="./icons/icon.svg" alt="" class="brand-mark" width="34" height="34" />
+        <div class="brand-text">
+          <span class="brand-title">Cruzadas Diretas</span>
+          <span class="brand-subtitle">Edição Digital · Offline</span>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button id="btn-install-pwa" type="button" class="icon-btn primary" hidden title="Instalar aplicativo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" />
+          </svg>
+          <span class="btn-label-desktop">Instalar</span>
+        </button>
+
+        <button id="btn-open-editor" type="button" class="icon-btn" title="Criar ou importar tabuleiro JSON" aria-label="Criar ou importar tabuleiro">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 5v14M5 12h14" />
+          </svg>
+          <span class="btn-label-desktop">Criar/JSON</span>
+        </button>
+
+        <button id="btn-open-stats" type="button" class="icon-btn" title="Estatísticas" aria-label="Estatísticas">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 20V10M12 20V4M6 20v-6" />
+          </svg>
+          <span class="btn-label-desktop">Stats</span>
+        </button>
+
+        <button id="btn-open-help" type="button" class="icon-btn" title="Como jogar" aria-label="Como jogar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+            <path d="M12 17h.01" />
+          </svg>
+        </button>
+
+        <button id="btn-theme-toggle" type="button" class="icon-btn" title="Alternar modo claro/escuro" aria-label="Alternar modo claro/escuro"></button>
+      </div>
+    </header>
+
+    <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+    <!-- Home / Theme Selection View -->
+    <main id="home-view" class="home-view"></main>
+
+    <!-- Active Game View -->
+    <main id="game-view" class="game-view" hidden>
+      <div class="game-topbar">
+        <div class="game-meta">
+          <div class="game-title-wrap">
+            <h1 id="game-title" class="game-title">Partida</h1>
+            <div class="game-stats-inline">
+              <span class="stat-chip" id="game-timer" title="Tempo">00:00</span>
+              <span class="stat-chip" id="game-progress" title="Preenchimento">0%</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="game-tools">
+          <button id="btn-check" type="button" class="btn btn-sm" title="Verificar letras erradas">✓ Conferir</button>
+
+          <div class="menu-wrap">
+            <button
+              id="btn-helps-menu"
+              type="button"
+              class="btn btn-sm btn-primary"
+              aria-haspopup="true"
+              aria-expanded="false"
+            >
+              Ajudas ▾
+            </button>
+            <div id="helps-dropdown" class="dropdown-menu" hidden role="menu">
+              <button id="btn-reveal-letter" type="button" class="dropdown-item" role="menuitem">
+                <span>Revelar letra</span>
+                <span class="dropdown-cost">-35 pts</span>
+              </button>
+              <button id="btn-reveal-word" type="button" class="dropdown-item" role="menuitem">
+                <span>Revelar palavra</span>
+                <span class="dropdown-cost">-120 pts</span>
+              </button>
+              <button id="btn-clear-marks" type="button" class="dropdown-item" role="menuitem">
+                <span>Limpar marcações</span>
+              </button>
+              <div class="dropdown-divider"></div>
+              <button id="btn-reset-puzzle" type="button" class="dropdown-item is-danger" role="menuitem">
+                <span>Reiniciar tabuleiro</span>
+              </button>
+            </div>
+          </div>
+
+          <button id="btn-toggle-kb" type="button" class="btn btn-sm" title="Mostrar ou ocultar teclado virtual">
+            ⌨ Teclado
+          </button>
+        </div>
+      </div>
+
+      <div class="game-workspace">
+        <!-- Enlarged Active Clue Bar -->
+        <section id="clue-bar" class="clue-bar" aria-label="Dica selecionada"></section>
+
+        <!-- Board Card -->
+        <section class="board-card" aria-label="Tabuleiro de palavras cruzadas">
+          <div class="board-toolbar">
+            <span>Toque na dica ou na célula · Acentos ignorados</span>
+            <div class="zoom-controls">
+              <button id="zoom-out" type="button" class="zoom-btn" aria-label="Diminuir zoom">−</button>
+              <span id="zoom-readout" class="zoom-readout">100%</span>
+              <button id="zoom-in" type="button" class="zoom-btn" aria-label="Aumentar zoom">+</button>
+              <button id="zoom-fit" type="button" class="zoom-btn" title="Ajustar à tela">Ajustar</button>
+            </div>
+          </div>
+
+          <div id="board-viewport" class="board-viewport">
+            <div id="board-zoom-stage" class="board-zoom-stage"></div>
+          </div>
+        </section>
+
+        <!-- Sticky PT-BR Virtual Keyboard -->
+        <section id="virtual-keyboard" class="kb-dock" aria-label="Teclado virtual"></section>
+      </div>
+    </main>
+
+    <!-- Stats Modal -->
+    <div id="stats-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="stats-modal-title">
+      <div class="modal-dialog">
+        <div class="modal-header">
+          <h2 id="stats-modal-title">Estatísticas e Pontuação</h2>
+          <button type="button" class="icon-btn" data-close-modal="stats-modal" aria-label="Fechar">✕</button>
+        </div>
+        <div id="stats-modal-body" class="modal-body"></div>
+        <div class="modal-footer">
+          <button id="btn-reset-stats" type="button" class="btn btn-danger btn-sm">Zerar estatísticas</button>
+          <button type="button" class="btn btn-primary" data-close-modal="stats-modal">Fechar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Create / Import JSON Modal -->
+    <div id="editor-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="editor-modal-title">
+      <div class="modal-dialog modal-wide">
+        <div class="modal-header">
+          <h2 id="editor-modal-title">Criar ou Importar Tabuleiro (JSON)</h2>
+          <button type="button" class="icon-btn" data-close-modal="editor-modal" aria-label="Fechar">✕</button>
+        </div>
+        <div id="editor-modal-body" class="modal-body"></div>
+        <div id="editor-modal-footer" class="modal-footer"></div>
+      </div>
+    </div>
+
+    <!-- Victory Modal -->
+    <div id="victory-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="victory-modal-title">
+      <div class="modal-dialog">
+        <div class="modal-header">
+          <h2 id="victory-modal-title">Partida concluída!</h2>
+          <button type="button" class="icon-btn" data-close-modal="victory-modal" aria-label="Fechar">✕</button>
+        </div>
+        <div class="modal-body">
+          <div class="victory-badge">🏆</div>
+          <h3 class="victory-title">Parabéns, você completou!</h3>
+          <p id="victory-subtitle" class="victory-subtitle"></p>
+          <div class="stats-summary-grid">
+            <div class="kpi-card">
+              <div id="victory-score" class="kpi-value">0</div>
+              <div class="kpi-label">Pontuação</div>
+            </div>
+            <div class="kpi-card">
+              <div id="victory-time" class="kpi-value">00:00</div>
+              <div class="kpi-label">Tempo</div>
+            </div>
+            <div class="kpi-card">
+              <div id="victory-hints" class="kpi-value">0</div>
+              <div class="kpi-label">Revelações</div>
+            </div>
+            <div class="kpi-card">
+              <div id="victory-checks" class="kpi-value">0</div>
+              <div class="kpi-label">Conferências</div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button id="btn-victory-replay" type="button" class="btn">Jogar novamente</button>
+          <button id="btn-victory-home" type="button" class="btn btn-primary">Escolher outro tema</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Help Modal -->
+    <div id="help-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="help-modal-title">
+      <div class="modal-dialog">
+        <div class="modal-header">
+          <h2 id="help-modal-title">Como Jogar</h2>
+          <button type="button" class="icon-btn" data-close-modal="help-modal" aria-label="Fechar">✕</button>
+        </div>
+        <div class="modal-body">
+          <ul class="help-list">
+            <li><strong>Dicas dentro da grade:</strong> cada célula cinza contém a dica da palavra. Células divididas ao meio guardam duas dicas (metade superior e inferior).</li>
+            <li><strong>Setas direcionais:</strong> indicam onde a palavra começa e para onde ela segue (reta horizontal, reta vertical ou curva em L).</li>
+            <li><strong>Barra de dica ampliada:</strong> sempre mostra em destaque a dica da palavra selecionada, sua direção e o número de letras.</li>
+            <li><strong>Alternar direção:</strong> toque novamente na mesma célula de cruzamento, clique no botão <code>H/V</code> do teclado ou pressione <code>Espaço</code>/<code>Enter</code>.</li>
+            <li><strong>Acentuação livre:</strong> acentos e cedilha são ignorados automaticamente (<code>E</code> vale para <code>É/Ê</code> e <code>C</code> vale para <code>Ç</code>).</li>
+            <li><strong>Atalhos no computador:</strong> setas do teclado navegam na grade, <code>Tab</code> avança entre palavras e <code>Backspace</code> apaga.</li>
+            <li><strong>Offline & Progresso:</strong> sua partida é salva automaticamente no navegador e o jogo pode ser instalado como app (PWA).</li>
+          </ul>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-primary" data-close-modal="help-modal">Entendi</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Confirm Reset Modal -->
+    <div id="confirm-reset-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="reset-modal-title">
+      <div class="modal-dialog">
+        <div class="modal-header">
+          <h2 id="reset-modal-title">Reiniciar tabuleiro?</h2>
+          <button type="button" class="icon-btn" data-close-modal="confirm-reset-modal" aria-label="Fechar">✕</button>
+        </div>
+        <div class="modal-body">
+          <p style="margin:0;color:var(--text-secondary);">Todas as letras preenchidas e o cronômetro desta partida serão zerados. Deseja continuar?</p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn" data-close-modal="confirm-reset-modal">Cancelar</button>
+          <button id="btn-confirm-reset" type="button" class="btn btn-danger">Sim, reiniciar</button>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="./js/app.js"></script>
+  </body>
+</html>
